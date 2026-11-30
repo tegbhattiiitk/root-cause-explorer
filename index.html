@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Root-Cause Explorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --panel-border: #2a2e38; --text: #e6e8ec;
+    --muted: #9aa1ad; --accent: #5b8cff; --good: #3ecf8e; --warn: #e8b339; --bad: #f05d5d;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 24px 32px 64px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .subtitle { color: var(--muted); margin: 0 0 24px; font-size: 0.9rem; }
+  section { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+  section h2 { font-size: 0.95rem; margin: 0 0 12px; }
+  .two-col { display: flex; gap: 20px; flex-wrap: wrap; }
+  .two-col > div { flex: 1 1 420px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 6px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--panel-border); }
+  th { color: var(--muted); }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.8rem; }
+  .bar-label { width: 150px; flex-shrink: 0; color: var(--text); }
+  .bar-track { flex: 1; background: #0f1115; border-radius: 4px; height: 16px; position: relative; border: 1px solid var(--panel-border); }
+  .bar-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; background: var(--accent); }
+  .bar-fill.rate { background: var(--warn); }
+  .bar-value { width: 60px; text-align: right; color: var(--muted); }
+  .candidate { border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: #0f1115; }
+  .candidate .reasons span { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 12px; padding: 2px 8px; font-size: 0.75rem; margin-right: 6px; color: var(--muted); }
+  .candidate .hyp { margin-top: 6px; font-size: 0.85rem; }
+  .candidate .check { margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
+  button { background: var(--accent); color: white; border: none; border-radius: 6px; padding: 8px 16px; font-size: 0.87rem; cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>Root-Cause Explorer</h1>
+  <p class="subtitle">Where to investigate first: raw count vs. rate per 1,000 events can point in different directions.</p>
+
+  <section id="charts">
+    <h2>By Category</h2>
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:0.85rem; color:var(--muted)">Pareto by count (cumulative % of all issues)</h3>
+        <div id="countChart"></div>
+      </div>
+      <div>
+        <h3 style="font-size:0.85rem; color:var(--muted)">Rate per 1,000 events</h3>
+        <div id="rateChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="candidates">
+    <h2>Top Investigation Candidates <button id="exportBtn" style="float:right">Export CSV</button></h2>
+    <div id="candidateList"></div>
+  </section>
+
+  <section id="table">
+    <h2>All Categories</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Issues</th><th>Exposure</th><th>Rate / 1,000</th><th>Share of issues</th></tr></thead>
+      <tbody id="allRows"></tbody>
+    </table>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

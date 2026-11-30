@@ -1,0 +1,11 @@
+{
+  "name": "root-cause-explorer",
+  "version": "1.0.0",
+  "description": "Local root-cause triage tool: Pareto by count vs. rate per 1,000 events, with hypotheses instead of asserted causes.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

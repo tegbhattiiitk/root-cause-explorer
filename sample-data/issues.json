@@ -1,0 +1,26 @@
+[
+  { "category": "Checkout Timeout", "week": "2026-W01", "issues": 5, "exposure": 2500, "hypothesisHint": "payment gateway response time during peak traffic" },
+  { "category": "Checkout Timeout", "week": "2026-W02", "issues": 6, "exposure": 2600, "hypothesisHint": "payment gateway response time during peak traffic" },
+  { "category": "Checkout Timeout", "week": "2026-W03", "issues": 4, "exposure": 2400, "hypothesisHint": "payment gateway response time during peak traffic" },
+  { "category": "Checkout Timeout", "week": "2026-W04", "issues": 5, "exposure": 2500, "hypothesisHint": "payment gateway response time during peak traffic" },
+
+  { "category": "Payment Retry Failure", "week": "2026-W01", "issues": 1, "exposure": 20, "hypothesisHint": "a single retry-queue worker outage" },
+  { "category": "Payment Retry Failure", "week": "2026-W02", "issues": 3, "exposure": 30, "hypothesisHint": "a single retry-queue worker outage" },
+  { "category": "Payment Retry Failure", "week": "2026-W03", "issues": 2, "exposure": 20, "hypothesisHint": "a single retry-queue worker outage" },
+  { "category": "Payment Retry Failure", "week": "2026-W04", "issues": 2, "exposure": 30, "hypothesisHint": "a single retry-queue worker outage" },
+
+  { "category": "Search No Results", "week": "2026-W01", "issues": 4, "exposure": 1300, "hypothesisHint": "a stale synonym index after the catalog refresh" },
+  { "category": "Search No Results", "week": "2026-W02", "issues": 4, "exposure": 1200, "hypothesisHint": "a stale synonym index after the catalog refresh" },
+  { "category": "Search No Results", "week": "2026-W03", "issues": 3, "exposure": 1250, "hypothesisHint": "a stale synonym index after the catalog refresh" },
+  { "category": "Search No Results", "week": "2026-W04", "issues": 4, "exposure": 1250, "hypothesisHint": "a stale synonym index after the catalog refresh" },
+
+  { "category": "Login 2FA Delay", "week": "2026-W01", "issues": 1, "exposure": 500, "hypothesisHint": "SMS provider latency during the carrier maintenance window" },
+  { "category": "Login 2FA Delay", "week": "2026-W02", "issues": 1, "exposure": 500, "hypothesisHint": "SMS provider latency during the carrier maintenance window" },
+  { "category": "Login 2FA Delay", "week": "2026-W03", "issues": 2, "exposure": 500, "hypothesisHint": "SMS provider latency during the carrier maintenance window" },
+  { "category": "Login 2FA Delay", "week": "2026-W04", "issues": 1, "exposure": 500, "hypothesisHint": "SMS provider latency during the carrier maintenance window" },
+
+  { "category": "Image Upload Fail", "week": "2026-W01", "issues": 1, "exposure": 200, "hypothesisHint": "a file-size limit regression after the mobile app update" },
+  { "category": "Image Upload Fail", "week": "2026-W02", "issues": 1, "exposure": 200, "hypothesisHint": "a file-size limit regression after the mobile app update" },
+  { "category": "Image Upload Fail", "week": "2026-W03", "issues": 1, "exposure": 200, "hypothesisHint": "a file-size limit regression after the mobile app update" },
+  { "category": "Image Upload Fail", "week": "2026-W04", "issues": 0, "exposure": 200, "hypothesisHint": "a file-size limit regression after the mobile app update" }
+]
